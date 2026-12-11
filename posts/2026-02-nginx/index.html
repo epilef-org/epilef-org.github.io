@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+    <link rel="shortcut icon" href="../../img/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <title>NGINX com nome de dominio e IP - epilef.org</title>
+    <link href="../../css/bootstrap-3.3.7.min.css" rel="stylesheet">
+    <link href="../../css/font-awesome-4.7.0.css" rel="stylesheet">
+    <link href="../../css/base.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/highlight.css">
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+    <![endif]-->
+
+    <script src="../../js/jquery-3.2.1.min.js"></script>
+    <script src="../../js/bootstrap-3.3.7.min.js"></script>
+    <script src="../../js/highlight.pack.js"></script>
+    
+    <base target="_top">
+    <script>
+      var base_url = '../..';
+      var is_top_frame = false;
+        
+        var pageToc = [
+          {title: "NGINX com nome de dominio e IP", url: "#_top", children: [
+              {title: "ACME.SH", url: "#acmesh" },
+          ]},
+        ];
+
+    </script>
+    <script src="../../js/base.js"></script> 
+</head>
+
+<body>
+<script>
+if (is_top_frame) { $('body').addClass('wm-top-page'); }
+</script>
+
+
+
+<div class="container-fluid wm-page-content">
+  <a name="_top"></a>
+    
+
+    
+
+    <h1 id="nginx-com-nome-de-dominio-e-ip">NGINX com nome de dominio e IP</h1>
+<p>Queria meu servidor escutando tanto o IP quanto o nome de domínio, mas servindo dois certificados
+diferentes. A solução é a duplicação da entrada <code>server</code> no arquivo de configuração do nginx, cada
+uma com sua propriedade <code>server_name</code>.</p>
+<!-- more -->
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a># ---- Servidor para o domínio ----
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>server {
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    listen 443 ssl;
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    server_name example.com www.example.com;
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ssl_certificate     /etc/nginx/ssl/domain.crt;
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ssl_certificate_key /etc/nginx/ssl/domain.key;
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    root /var/www/app;
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    index index.html;
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    location / {
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        try_files $uri $uri/ /index.html;
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    }
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>}
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a># ---- Servidor para o IP ----
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>server {
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    listen 443 ssl;
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    server_name 123.123.123.123;
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    ssl_certificate     /etc/nginx/ssl/ip.crt;
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    ssl_certificate_key /etc/nginx/ssl/ip.key;
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    root /var/www/app;
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    index index.html;
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    location / {
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>        try_files $uri $uri/ /index.html;
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    }
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>}
+</code></pre></div>
+<p>Essa configuração me mostrou adequadamente o certificado quando acessei usando o nome do domínio.<br />
+Mas acessando pelo IP não. Solução: adicionar na seção do IP o parâmetro <code>default_server</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>    server_name 203.0.113.10 default_server;
+</code></pre></div>
+<p>Ainda acho isso um pouco feio. Se o servidor é algo mais complicado que esse exemplo, termina-se
+duplicando a configuração.</p>
+<p>Pesquisando um pouco mais cheguei no <a href="https://github.com/openresty/lua-nginx-module">lua-nginx-module</a>
+, que adiciona um interpretador de scripts lua no nginx. Esse módulo é um componente do OpenResty,
+que é mais um daqueles produtos baseados no nginx. Uma breve leitura do site oficial revela "mais um daqueles produtos baseados no nginx..."</p>
+<h2 id="acmesh">ACME.SH</h2>
+<p>A melhor solução pra certificados estilo "letsencrypt" que já encontrei é o ACME.sh.</p>
+<p>O utilitário é bem fácil de instalar, é toda construída em cima de scripts e curl, até onde lembro.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>https://get.acme.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh<span class="w"> </span>-s<span class="w"> </span><span class="nv">email</span><span class="o">=</span>blabla@mail.com
+</code></pre></div></p>
+<p>É possível até emitir um certificado pra um endereço IP:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>acme.sh<span class="w"> </span>--issue<span class="w"> </span>-d<span class="w"> </span><span class="m">123</span>.123.123.123<span class="w"> </span>--standalone<span class="w"> </span>--httpport<span class="w"> </span><span class="m">80</span><span class="w"> </span>--server<span class="w"> </span>letsencrypt<span class="w"> </span>--certificate-profile<span class="w"> </span>shortlived<span class="w"> </span>--days<span class="w"> </span><span class="m">6</span>
+</code></pre></div></p>
+<p>Para a renovação dos certificados, adicionei um cronjob pra renovação e outro para dar reload no
+servidor.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>00 12 1,6,11,16,21,26 * * "/root/.acme.sh"/acme.sh --cron --home "/root/.acme.sh" --force &gt; /dev/null
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>10 12 1,6,11,16,21,26 * * /usr/sbin/nginx -s reload 
+</code></pre></div>
+<p>O <code>--force</code> força a renovação mesmo quando não está espirado e o padrão esotérico <code>1,6,11,16,21,26</code> é 
+para rodar nesses dias (1, 6, 11...). É estranho mas funciona em meses de 28/29/30/31 dias.</p>
+
+  <br>
+    
+
+    <br>
+</div>
+
+<footer class="container-fluid wm-page-content">
+  <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a> using <a href="https://github.com/gristlabs/mkdocs-windmill">Windmill</a> theme by Grist Labs.</p>
+</footer>
+
+</body>
+</html>

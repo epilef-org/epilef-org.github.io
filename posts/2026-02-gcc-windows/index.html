@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+    <link rel="shortcut icon" href="../../img/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <title>GCC no Windows - epilef.org</title>
+    <link href="../../css/bootstrap-3.3.7.min.css" rel="stylesheet">
+    <link href="../../css/font-awesome-4.7.0.css" rel="stylesheet">
+    <link href="../../css/base.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/highlight.css">
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+    <![endif]-->
+
+    <script src="../../js/jquery-3.2.1.min.js"></script>
+    <script src="../../js/bootstrap-3.3.7.min.js"></script>
+    <script src="../../js/highlight.pack.js"></script>
+    
+    <base target="_top">
+    <script>
+      var base_url = '../..';
+      var is_top_frame = false;
+        
+        var pageToc = [
+          {title: "GCC no Windows", url: "#_top", children: [
+          ]},
+        ];
+
+    </script>
+    <script src="../../js/base.js"></script> 
+</head>
+
+<body>
+<script>
+if (is_top_frame) { $('body').addClass('wm-top-page'); }
+</script>
+
+
+
+<div class="container-fluid wm-page-content">
+  <a name="_top"></a>
+    
+
+    
+
+    <h1 id="gcc-no-windows">GCC no Windows</h1>
+<p>Só muito recentemente "me toquei" que existem várias "distribuições" do GCC para Windows.</p>
+<!-- more -->
+
+<ul>
+<li>TDM-GCC</li>
+</ul>
+<p>Já usei TDM-GCC com sucesso por algum tempo, mas está sempre bem desatualizada. Agora mesmo já tem
+alguns anos que não recebe atualizações.</p>
+<ul>
+<li>MSYS2</li>
+</ul>
+<p>Outra alternativa é MSYS2, mas os mirrors são um pouco obscuros, especialmente considerando que
+trabalho atrás de um firewall mais rígido.</p>
+<ul>
+<li>WinLibs.com</li>
+</ul>
+<p>Uma solução que testei recentemente foi o WinLibs.com. Só um zip com tudo dentro, um conjunto
+razoável de ferramentas. Vários runtimes estão disponíveis (MSVCRT, UCRT). Quero testar ainda para
+ver se algum funciona com Windows XP.</p>
+<ul>
+<li>nuwen.net</li>
+</ul>
+<p>Essa distribuição vem com um conjunto maior de ferramentas. É atualizada com certa frequência por
+seu fiél mantenedor. O conjunto é bem sedutor. Não há informação explícita sobre o runtime que é usado.
+Verificando de perto, o sistema é construído em cima de um MSYS2. Todos os scripts para a
+construção do conjunto estão disponíveis em: https://github.com/StephanTLavavej/mingw-distro</p>
+<p>https://nuwen.net/mingw.html</p>
+
+  <br>
+    
+
+    <br>
+</div>
+
+<footer class="container-fluid wm-page-content">
+  <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a> using <a href="https://github.com/gristlabs/mkdocs-windmill">Windmill</a> theme by Grist Labs.</p>
+</footer>
+
+</body>
+</html>
